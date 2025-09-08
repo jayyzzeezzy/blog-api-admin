@@ -1,9 +1,15 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate, Link } from "react-router";
 import { useAuth } from "./AuthContext";
 import * as AuthServices from "./AuthServices";
 
 const Home = () => {
   const { logout } = useAuth();
+  const navigate = useNavigate();
+  const [blogs, setBlogs] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const token = localStorage.getItem('token');
 
   // check for valid expires
   useEffect(() => {
@@ -13,9 +19,58 @@ const Home = () => {
     }
   }, [logout]);
 
+  useEffect(() => {
+    const getBlogs = async () => {
+      try {
+        const response = await fetch(
+          'http://localhost:3000/admin/blogs', 
+          {
+            mode: "cors",
+            method: "GET",
+            headers: {
+              "Authorization": `${token}`,
+            },
+          },
+        );
+
+        if (response.status === 401) {
+          navigate("/login", { state: { message: "Unauthorized. Please log in again" } });
+        }
+        
+        if (response.status >= 400) {
+          throw new Error("server error");
+        }
+
+        const data = await response.json();
+        console.log(data);
+        setBlogs(data.blogs);
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getBlogs();
+  }, [token, navigate]);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error.message}</p>;
+  if (blogs.length === 0) return <p>No blog content</p>;
+
   return (
     <>
-      <p>Hello world</p>
+      <div>
+        <ul>
+        {blogs && blogs.length > 0 && blogs.map((blog) => {
+          return (
+            <li key={blog.id} id={blog.id}>
+              <Link to={`/blogs/${blog.id}`}>{blog.title}</Link>
+            </li>
+          )
+        })}
+        </ul>
+      </div>
     </>
   );
 };
