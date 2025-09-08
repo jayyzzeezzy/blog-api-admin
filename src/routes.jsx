@@ -1,6 +1,8 @@
 import App from "./App";
 import ErrorPage from "./ErrorPage";
 import Home from "./Home";
+import Login from "./Login";
+import PrivateRoute from "./PrivateRoute";
 
 const routes = [
   {
@@ -8,7 +10,8 @@ const routes = [
     element: <App />,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <Home /> },
+      { path: "login", element: <Login /> },
+      { index: true, element: <PrivateRoute><Home /></PrivateRoute> },
     ],
   },
 ];
