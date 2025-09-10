@@ -65,7 +65,8 @@ const Home = () => {
         {blogs && blogs.length > 0 && blogs.map((blog) => {
           return (
             <li key={blog.id} id={blog.id}>
-              <Link to={`/blogs/${blog.id}`}>{blog.title}</Link>
+              <Link to={`/admin/blogs/${blog.id}`}>{blog.title}</Link>
+              <span>{blog.isPublished ? 'Published' : 'Unpublished'}</span>
             </li>
           )
         })}
