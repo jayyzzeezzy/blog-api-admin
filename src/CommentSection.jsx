@@ -45,6 +45,38 @@ function CommentSection({ comments, blogId }) {
     }
   }
 
+  const deleteComment = async (blogId, commentId) => {
+    try {
+        const response = await fetch(
+            `http://localhost:3000/admin/blogs/${blogId}/comments/${commentId}`,
+            {
+                mode: "cors",
+                method: "DELETE",
+                headers: { 
+                    "Authorization": `${token}`,
+                    'Content-Type': 'application/json', 
+                },
+            }
+        );
+
+        if (response.status === 401) {
+            navigate('/login');
+        }
+        
+        if (response.status >= 400) {
+            throw new Error("server error");
+        }
+
+        const data = await response.json();
+        console.log(data);
+        navigate(0);
+        
+    } catch (error) {
+        console.log(error);
+        setError(error);
+    }
+  }
+
   if (error) return <p>Server error</p>;
 
   return (
@@ -55,6 +87,7 @@ function CommentSection({ comments, blogId }) {
                 comments.map((comment) => {
                     return (
                         <div key={comment.id} style={{ marginBottom: "20px" }}>
+                            <button onClick={() => deleteComment(blogId, comment.id)}>Delete</button>
                             <p>{comment.username}</p>
                             <p>{comment.createdAt}</p>
                             <p>{comment.body}</p>
