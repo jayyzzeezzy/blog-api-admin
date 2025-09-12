@@ -10,6 +10,11 @@ const NavBar = () => {
             </Link>
         </li>
         <li>
+            <Link to="/admin/blogs">
+                Create
+            </Link>
+        </li>
+        <li>
             <Link to="/login">
                 Login
             </Link>
