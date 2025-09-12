@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
-import * as authServices from "./AuthServices";
-import { useAuth } from "./AuthContext";
+import * as authServices from "./AuthServices.js";
+import { useAuth } from "./AuthServices.js";
 
 const Login = () => {
   const { login, logout } = useAuth();
@@ -44,8 +44,8 @@ const Login = () => {
         }
 
         const data = await response.json();
-        authServices.setLocalStorage(data);
-        login();
+        authServices.setLocalStorage(data); // update LocalStorage
+        login(); // update the state in AuthContext
         navigate("/");
     } catch (error) {
         console.log(error);

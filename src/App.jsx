@@ -8,7 +8,7 @@ function App() {
   return (
     <>
       <NavBar />
-      <h1>Welcome to the Home page</h1>
+      <h1>Welcome back, Mr. Admin</h1>
       <hr />
       <Outlet />
     </>

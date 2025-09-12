@@ -33,7 +33,6 @@ function Blog() {
                 }
 
                 const data = await response.json();
-                console.log(data);
                 setBlog(data.blog);
             } catch (error) {
                 setError(error);
@@ -77,7 +76,7 @@ function Blog() {
     }
 
     if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error.message}</p>;
+    if (error) return <p>Server error</p>;
     if (!blog) return <p>No blog content</p>;
 
     return (

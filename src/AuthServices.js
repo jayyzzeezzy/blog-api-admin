@@ -1,4 +1,5 @@
 import moment from 'moment';
+import { useContext, createContext } from 'react';
 
 export function setLocalStorage(responseObj) {
     const expiration = parseInt(responseObj.expiresIn);
@@ -24,4 +25,16 @@ export function getExpiration() {
     const expiration = localStorage.getItem('expires');
     const expiresAt = JSON.parse(expiration);
     return moment(expiresAt);
+}
+
+export const AuthContext = createContext({
+    userIsLoggedIn: false,
+    loading: true,
+    login: () => {},
+    logout: () => {},
+});
+
+// custom hook, used to access AuthContext
+export function useAuth() {
+    return useContext(AuthContext);
 }

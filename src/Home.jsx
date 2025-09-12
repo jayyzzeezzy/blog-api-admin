@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router";
-import { useAuth } from "./AuthContext";
-import * as AuthServices from "./AuthServices";
+import { useAuth } from "./AuthServices.js";
+import * as AuthServices from "./AuthServices.js";
 
 const Home = () => {
   const { logout } = useAuth();
@@ -42,7 +42,6 @@ const Home = () => {
         }
 
         const data = await response.json();
-        console.log(data);
         setBlogs(data.blogs);
       } catch (error) {
         setError(error);
@@ -83,7 +82,7 @@ const Home = () => {
   }
 
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error.message}</p>;
+  if (error) return <p>Server error</p>;
   if (blogs.length === 0) return <p>No blog content</p>;
 
   return (
