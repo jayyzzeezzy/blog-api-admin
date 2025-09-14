@@ -5,6 +5,8 @@ import Login from "./Login";
 import Blog from "./Blog";
 import PrivateRoute from "./PrivateRoute";
 import NewBlog from "./NewBlog";
+import UnpublishedBlogs from "./UnpublishedBlogs";
+import Logout from "./Logout";
 
 const routes = [
   {
@@ -13,7 +15,9 @@ const routes = [
     errorElement: <ErrorPage />,
     children: [
       { path: "login", element: <Login /> },
+      { path: "logout", element: <Logout /> },
       { index: true, element: <PrivateRoute><Home /></PrivateRoute> },
+      { path: "admin/blogs/unpublished", element: <PrivateRoute><UnpublishedBlogs /></PrivateRoute> },
       { path: "admin/blogs", element: <PrivateRoute><NewBlog /></PrivateRoute> },
       { path: "admin/blogs/:blogId", element: <PrivateRoute><Blog /></PrivateRoute> },
     ],

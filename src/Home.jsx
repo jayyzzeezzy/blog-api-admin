@@ -83,10 +83,11 @@ const Home = () => {
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Server error</p>;
-  if (blogs.length === 0) return <p>No blog content</p>;
+  if (!blogs || blogs.length === 0) return <p>No blog content</p>;
 
   return (
     <>
+      <h3>Home</h3>
       <div>
         <ul>
         {blogs && blogs.length > 0 && blogs.map((blog) => {

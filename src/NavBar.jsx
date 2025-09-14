@@ -15,6 +15,11 @@ const NavBar = () => {
             </Link>
         </li>
         <li>
+            <Link to="/admin/blogs/unpublished">
+                Unpublished
+            </Link>
+        </li>
+        <li>
             <Link to="/login">
                 Login
             </Link>

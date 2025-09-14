@@ -4,7 +4,7 @@ import * as authServices from "./AuthServices.js";
 import { useAuth } from "./AuthServices.js";
 
 const Login = () => {
-  const { login, logout } = useAuth();
+  const { login, logout, userIsLoggedIn } = useAuth();
   const [error, setError] = useState(null);
   const [verifying, setVerifying] = useState(false);
   
@@ -55,6 +55,7 @@ const Login = () => {
   }
 
   if (verifying) return <p>Verifying...</p>;
+  if (userIsLoggedIn) return <p>You have already logged in</p>;
 
   return (
     <div>

@@ -55,6 +55,7 @@ const NewBlog = () => {
 
     return (
         <>
+            <h3>Write a new blog</h3>
             <form method="POST" onSubmit={(e) => handleFormSubmit(e)} >
                 <label htmlFor="title">Title</label>
                 <input 
